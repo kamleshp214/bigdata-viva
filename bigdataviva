@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS-702(D) Big Data Lab Viva Study Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .viva-answer {
+            background-color: #f0f4f8;
+            border-left: 4px solid #4299e1;
+        }
+        .exp-header {
+            background-color: #e2e8f0;
+        }
+        /* Specific code styling for clarity */
+        code {
+            background-color: #e2e8f0;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#2b6cb0',
+                        'accent-teal': '#38b2ac',
+                        'light-bg': '#f7f9fc',
+                        'text-dark': '#2d3748',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-text-dark">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center my-8 md:my-12 bg-primary-blue text-white p-6 rounded-xl shadow-2xl">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-2">Big Data Lab (CS-702(D))</h1>
+            <p class="text-xl md:text-2xl font-semibold">Comprehensive Study Guide: Experiments & Viva Questions</p>
+        </header>
+
+        <main class="space-y-12">
+
+            <!-- Experiment 1 -->
+            <section id="exp1" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiment 1: VMWare Installation</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 1/ Analytics Tools</p>
+                    <p class="text-lg font-semibold mt-2">Objective: To install VMWare.</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 What is VMWare stack?</p>
+                            <p><b>A.</b> The VMWare stack refers to the complete set of virtualization products and components offered by VMware, typically centered around <b>VMware vSphere</b>. This includes the <b>ESXi hypervisor</b> (the core virtualization platform), <b>vCenter Server</b> (centralized management), and various tools for networking, storage, and cloud management.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 List out various data formats?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Structured:</b> Data with a fixed schema (e.g., Relational Database Tables, CSV).</li>
+                                <li><b>Semi-Structured:</b> Data with tags/markers to separate elements, flexible schema (e.g., <b>JSON, XML</b>).</li>
+                                <li><b>Unstructured:</b> Data with no defined structure (e.g., Text Documents, Images, Videos).</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 List out the characteristics of big data?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Volume:</b> The immense quantity of data.</li>
+                                <li><b>Velocity:</b> The speed at which data is generated and must be processed.</li>
+                                <li><b>Variety:</b> The diversity of data types and sources (structured, semi-structured, unstructured).</li>
+                                <li><i>Often includes two more:</i> <b>Veracity</b> (data quality/trustworthiness) and <b>Value</b> (the usefulness derived from the data).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experiment 2 -->
+            <section id="exp2" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiment 2: Hadoop Modes</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 2/ Hadoop Modes</p>
+                    <p class="text-lg font-semibold mt-2">Objective: Understand and install Hadoop in Standalone, Pseudo-Distributed, and Fully-Distributed modes.</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 What does jps command do?</p>
+                            <p><b>A.</b> The <b>jps (Java Virtual Machine Process Status Tool)</b> is a command-line utility used to view the status of Java processes running on the machine. In Hadoop, it is essential for checking if all necessary <b>Hadoop daemons</b> (like NameNode, DataNode, ResourceManager, etc.) are running correctly after startup.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 How to restart Namenode?</p>
+                            <p><b>A.</b> You typically stop all Hadoop daemons first and then restart. The common sequence is:</p>
+                            <ol class="list-decimal list-inside ml-4 mt-1 space-y-1">
+                                <li>Stop all daemons: <code>stop-dfs.sh</code> and <code>stop-yarn.sh</code> (or <code>stop-all.sh</code>).</li>
+                                <li>Start all daemons: <code>start-dfs.sh</code> and <code>start-yarn.sh</code> (or <code>start-all.sh</code>).</li>
+                                <li>To restart just the NameNode daemon (for advanced scenarios): Stop it specifically and then start it specifically, e.g., <code>hdfs --daemon stop namenode</code> followed by <code>hdfs --daemon start namenode</code>.</li>
+                            </ol>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 Differentiate between Structured and Unstructured data?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Structured:</b> Highly organized, fits into a fixed schema (rows and columns). Easily searchable and manageable by RDBMS. Example: Customer records in a table.</li>
+                                <li><b>Unstructured:</b> Lacks a pre-defined structure or data model. Cannot be stored in a relational database. Example: Emails, images, or audio files.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.4 What are the main components of a Hadoop Application?</p>
+                            <p><b>A.</b> The core components of the Hadoop framework (often referred to as the Hadoop Ecosystem foundation) are:</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>HDFS (Hadoop Distributed File System):</b> The storage layer.</li>
+                                <li><b>YARN (Yet Another Resource Negotiator):</b> The resource management layer.</li>
+                                <li><b>MapReduce (or a similar engine like Spark):</b> The processing layer.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.5 Explain the difference between NameNode, Backup Node and Checkpoint NameNode.</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>NameNode:</b> The primary daemon that manages the file system namespace and metadata (the <b>FsImage</b> and the log of changes, <b>EditLog</b>).</li>
+                                <li><b>Checkpoint NameNode (Secondary NameNode):</b> Not a standby for the NameNode. It periodically merges the <b>EditLog</b> with the <b>FsImage</b> to create a new, compact FsImage, preventing the EditLog from becoming too large.</li>
+                                <li><b>Backup Node:</b> (Less common in modern setup, replaced by active/passive NameNode setup) A specific type of node that <i>continuously</i> accepts the EditLog from the NameNode, keeping its FsImage updated in real-time, offering faster failover readiness than a Checkpoint Node.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Experiment 3 -->
+            <section id="exp3" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiment 3: Basics of Linux Operating System</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 2/ Analysis</p>
+                    <p class="text-lg font-semibold mt-2">Objective: Implement basic LINUX file/directory management commands (creation, deletion, update).</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 What is ls command?</p>
+                            <p><b>A.</b> The <b>ls</b> command is used to <b>list directory contents</b> in the Linux and Unix operating systems. When executed without arguments, it lists files and directories in the current working directory.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 What are the attributes of ls command?</p>
+                            <p><b>A.</b> Attributes typically refer to the options/flags used with <code>ls</code> to display specific details:</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><code>-l</code>: Displays a <b>long listing format</b> (permissions, owner, size, date, etc.).</li>
+                                <li><code>-a</code>: Lists <b>all files</b>, including hidden files (starting with '.').</li>
+                                <li><code>-h</code>: Displays file <b>sizes in human-readable</b> format (e.g., 1K, 234M).</li>
+                                <li><code>-t</code>: Sorts the list by <b>modification time</b>.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 What is the purpose of rm command?</p>
+                            <p><b>A.</b> The <b>rm (remove)</b> command is used to <b>delete files and directories</b> from the file system. It is a powerful command as deleted files are generally not recoverable without specialized tools.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.4 What is the difference between Linux and Windows commands?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Shell:</b> Linux primarily uses Bash/Shell, Windows uses Command Prompt (CMD) or PowerShell.</li>
+                                <li><b>Case Sensitivity:</b> Linux commands and file paths are <b>case-sensitive</b> (e.g., <code>File.txt</code> is different from <code>file.txt</code>). Windows commands/paths are generally case-insensitive.</li>
+                                <li><b>Slashes:</b> Linux uses forward slashes (<code>/</code>) for paths; Windows uses backslashes (<code>\</code>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experiment 4 -->
+            <section id="exp4" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiment 4: File Management in Hadoop (HDFS)</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 2/ HDFS</p>
+                    <p class="text-lg font-semibold mt-2">Objective: Implement file management tasks in Hadoop: adding, retrieving, and deleting files/directories.</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 Define Hadoop?</p>
+                            <p><b>A.</b> <b>Hadoop</b> is an open-source framework used for <b>distributed storage and distributed processing</b> of massive datasets across clusters of commodity hardware. It is designed to scale horizontally and provide high fault tolerance.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 List out the various use cases of Hadoop?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Log Analysis:</b> Processing massive web/application logs for user behavior and metrics.</li>
+                                <li><b>Data Warehousing/ETL:</b> Storing and transforming petabytes of data for business intelligence.</li>
+                                <li><b>Search Engine Indexing:</b> Building large-scale indexes from web crawls.</li>
+                                <li><b>Fraud Detection & Risk Modeling:</b> Analyzing vast transactional data.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 What is command used to list out directories of Data Node through web tool?</p>
+                            <p><b>A.</b> While the web tool (NameNode UI) shows the HDFS namespace structure, the command-line utility used to list contents on HDFS (which is spread across DataNodes) is: <code>hdfs dfs -ls /path/</code>.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.4 Distinguish the Hadoop Ecosystem?</p>
+                            <p><b>A.</b> The <b>Hadoop Ecosystem</b> is a collection of open-source projects designed to solve various Big Data problems. Key components beyond the core (HDFS, YARN, MapReduce) include:</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Hive:</b> SQL-like querying.</li>
+                                <li><b>Pig:</b> High-level data flow scripting.</li>
+                                <li><b>HBase:</b> NoSQL distributed database.</li>
+                                <li><b>Spark:</b> In-memory processing engine.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.5 Demonstrate divide and conquer philosophy in Hadoop Cluster?</p>
+                            <p><b>A.</b> Hadoop implements Divide and Conquer by:</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Divide (Storage):</b> HDFS automatically breaks large files into <b>blocks</b> and distributes them across multiple DataNodes (the 'Conquer' parts).</li>
+                                <li><b>Conquer (Processing):</b> The MapReduce framework assigns processing tasks (Mappers) to the DataNodes that hold the data (<b>Data Locality</b>), processing the small data divisions in <b>parallel</b>. The Reducers then combine the intermediate results.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Experiment 5 -->
+            <section id="exp5" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiment 5: MapReduce Paradigm (Word Count)</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 2, 3/ MapReduce Programming</p>
+                    <p class="text-lg font-semibold mt-2">Objective: Run a basic Word Count MapReduce program to understand the paradigm.</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 Justify how hadoop technology satisfies the business insights now-a-days?</p>
+                            <p><b>A.</b> Hadoop provides business insights by allowing organizations to:</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Process Big Data:</b> It handles high <b>Volume</b>, <b>Variety</b>, and <b>Velocity</b> data that traditional systems cannot.</li>
+                                <li><b>Deep Analysis:</b> It enables complex, deep-dive analysis (like machine learning) on entire datasets, rather than just samples.</li>
+                                <li><b>Cost-Effective:</b> It uses cheap, commodity hardware, making large-scale data analysis economically feasible.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 Define Filesystem?</p>
+                            <p><b>A.</b> A <b>filesystem</b> is the method and data structure that an operating system uses to control how data is stored and retrieved. It organizes data into files and directories and keeps track of where data is physically located on the storage device.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 Define what is block in HDFS.</p>
+                            <p><b>A.</b> A <b>block</b> in HDFS is the <b>smallest unit of data</b> that the filesystem can store. Unlike the typical disk block size (a few KB), the default HDFS block size is large (<b>128MB</b> or <b>256MB</b>), optimized for sequential read performance over massive files. Files are broken into these blocks for distribution and replication.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Experiment 6 -->
+            <section id="exp6" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiment 6: MapReduce for Weather Data</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 2, 3/ MapReduce Programming</p>
+                    <p class="text-lg font-semibold mt-2">Objective: Write a MapReduce program to mine semi-structured, record-oriented weather data (e.g., finding max temperature).</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 Explain the function of MapReducer partitioner?</p>
+                            <p><b>A.</b> The <b>Partitioner</b> determines <b>which Reducer</b> will receive a particular intermediate key/value pair. Its main function is to ensure that all intermediate values associated with the same key go to the same Reducer. By default, it uses a hash function on the key to distribute data evenly, preventing data skew and optimizing performance.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 What is the difference between an Input Split and HDFS Block?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>HDFS Block (Storage):</b> A physical chunk of data stored on a DataNode. The default size is 128MB/256MB. It is a physical entity.</li>
+                                <li><b>Input Split (Processing):</b> A logical representation of the data that will be processed by a single Mapper. It defines the range of data (start offset and length) to be read. An Input Split usually corresponds to one or more HDFS Blocks.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 What is Sequence file input format?</p>
+                            <p><b>A.</b> <b>Sequence File Input Format</b> is a compressed, binary file format optimized for Hadoop. It stores data as a sequence of binary key/value pairs. It is often used as an intermediate format between MapReduce jobs to preserve key/value pairs and minimize I/O overhead.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.4 How to join multiple datasets using a MapReduce job?</p>
+                            <p><b>A.</b> The most common method is the <b>Reduce-Side Join</b>:</p>
+                            <ol class="list-decimal list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Map Phase:</b> Read both datasets. The Mapper tags each record with its source (e.g., 'A' or 'B') and emits a join key (the common field) and the tagged record value.</li>
+                                <li><b>Shuffle & Sort:</b> All records with the same join key are grouped together and sent to the same Reducer.</li>
+                                <li><b>Reduce Phase:</b> The Reducer iterates through the values for a given key, separating them by the source tag ('A' and 'B') and performing the actual join logic.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Experiment 7 -->
+            <section id="exp7" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiment 7: MapReduce for Matrix Multiplication</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 2, 3/ MapReduce Programming</p>
+                    <p class="text-lg font-semibold mt-2">Objective: Implement matrix multiplication using Hadoop MapReduce.</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 Explain what is "map" and what is "reducer" in Hadoop?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Map:</b> The <b>filtering and sorting phase</b>. It takes input data and transforms it into intermediate key/value pairs. Mappers run in parallel on DataNodes.</li>
+                                <li><b>Reducer:</b> The <b>aggregation phase</b>. It takes the intermediate key and a list of all values associated with that key, combines them, and outputs the final result.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 Mention what daemons run on a master node and slave nodes?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Master Node Daemons (Control Plane):</b> <b>NameNode</b> (HDFS) and <b>ResourceManager</b> (YARN).</li>
+                                <li><b>Slave Node Daemons (Data/Execution Plane):</b> <b>DataNode</b> (HDFS) and <b>NodeManager</b> (YARN).</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 Mention what is the use of Context Object?</p>
+                            <p><b>A.</b> The <b>Context Object</b> allows the Mapper and Reducer to interact with the Hadoop system. Its primary uses are:</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Writing Output:</b> The primary method for emitting key/value pairs (e.g., <code>context.write(key, value)</code>).</li>
+                                <li><b>Accessing Configuration:</b> Retrieving job-specific configurations and parameters.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.4 What is partitioner in Hadoop?</p>
+                            <p><b>A.</b> The <b>Partitioner</b> is responsible for distributing the intermediate key/value output from the Mapper to the appropriate Reducer instance. Its goal is to achieve an even distribution of work across all Reducers by ensuring all records with the same key go to the same destination.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.5 Explain use of RecordReader in Hadoop?</p>
+                            <p><b>A.</b> The <b>RecordReader</b> is responsible for turning the raw bytes from the <b>InputSplit</b> into record-level data suitable for the Mapper. It communicates with the InputSplit to retrieve data and generates key/value pairs that are passed to the Mapper's <code>map()</code> method. (e.g., The default <code>LineRecordReader</code> emits the byte offset as the key and the line content as the value).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experiment 8 & 9 (PIG) -->
+            <section id="exp8_9" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiments 8 & 9: PIG Installation and Commands</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 3/ Pig on Hadoop</p>
+                    <p class="text-lg font-semibold mt-2">Objective: Install PIG; Write Pig Latin scripts (sort, group, join, project, filter).</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions (PIG)</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 What do you mean by a bag in Pig?</p>
+                            <p><b>A.</b> A <b>Bag</b> is the basic complex data type in Pig Latin. It is an <b>unordered collection of tuples</b>, where the tuples can contain any type of field. Bags are used to represent groupings of data, particularly after an operation like <code>GROUP</code>.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 Differentiate between PigLatin and HiveQL</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Pig Latin:</b> Is a <b>data flow language</b>, designed for procedural programming and complex data manipulation (ETL). It is designed for programmers.</li>
+                                <li><b>HiveQL:</b> Is a <b>declarative query language</b> (SQL-like), designed for querying, reporting, and summarization. It is designed for analysts/SQL users.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 How will you merge the contents of two or more relations and divide a single relation into two or more relations?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Merge (Union):</b> Use the <b><code>UNION</code></b> operator to combine the contents of two or more relations (requires same schema).</li>
+                                <li><b>Divide (Split):</b> Use the <b><code>SPLIT</code></b> operator to divide a single relation into multiple relations based on given boolean conditions.</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.4 What is the usage of foreach operation in Pig scripts?</p>
+                            <p><b>A.</b> The <b><code>FOREACH</code></b> operator is used to iterate over the tuples in a relation and generate new data or modify existing fields. It is essential for <b>projecting columns</b>, adding calculated fields, and flattening bags.</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.5 What does Flatten do in Pig?</p>
+                            <p><b>A.</b> The <b><code>FLATTEN</code></b> operator is used in conjunction with <code>FOREACH</code>. When a field contains a Bag or a Tuple, <code>FLATTEN</code> removes the inner bag/tuple structure, promoting its content into the parent relation's stream of fields (effectively normalizing the structure).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experiment 10 (HIVE) -->
+            <section id="exp10" class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="exp-header p-4 border-b-2 border-gray-300">
+                    <h2 class="text-2xl font-bold text-primary-blue">Experiment 10: Installation of HIVE</h2>
+                    <p class="text-gray-600 mt-1">Unit/Topic: 3/ Hive</p>
+                    <p class="text-lg font-semibold mt-2">Objective: Installation of HIVE.</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-accent-teal border-b border-gray-200 pb-2">Expected Viva Questions (HIVE)</h3>
+                    <div class="space-y-4">
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.1 In Hive, explain the term aggregation and its uses?</p>
+                            <p><b>A.</b> <b>Aggregation</b> in Hive involves calculating summary statistics over groups of rows. It is achieved using the <b><code>GROUP BY</code></b> clause and <b>Aggregation Functions</b>.</p>
+                            <p><b>Uses:</b> Calculating total sales (<code>SUM()</code>), finding the average temperature (<code>AVG()</code>), determining the highest value (<code>MAX()</code>), and counting records in a group (<code>COUNT()</code>).</p>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.2 List out the Data types in Hive?</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Primitive Types:</b> TINYINT, SMALLINT, INT, BIGINT, BOOLEAN, FLOAT, DOUBLE, STRING, TIMESTAMP, DATE.</li>
+                                <li><b>Complex Types:</b> <b>ARRAY</b> (ordered collection), <b>MAP</b> (key-value pairs), <b>STRUCT</b> (record with named fields), <b>UNION</b> (stores one type from a specified set).</li>
+                            </ul>
+                        </div>
+                        <div class="viva-answer p-4 rounded-lg">
+                            <p class="font-bold">Q.3 Explain the bulit-in functions in Hive?</p>
+                            <p><b>A.</b> Hive provides a rich set of built-in functions for data manipulation, including:</p>
+                            <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                <li><b>Aggregate Functions:</b> <code>SUM()</code>, <code>AVG()</code>, <code>COUNT()</code>, <code>MIN()</code>, <code>MAX()</code>.</li>
+                                <li><b>Date/Time Functions:</b> <code>from_unixtime()</code>, <code>date_add()</code>.</li>
+                                <li><b>String Functions:</b> <code>concat()</code>, <code>substr()</code>, <code>trim()</code>.</li>
+                                <li><b>Conditional Functions:</b> <code>CASE...WHEN...THEN</code>, <code>COALESCE()</code>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 py-6 border-t border-gray-300 text-gray-500">
+            <p>&copy; Big Data Lab Reference Guide. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
